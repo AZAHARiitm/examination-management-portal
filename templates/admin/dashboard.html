@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<p>Welcome, Administrator.</p>
+
+<div class="row g-3">
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h5>Courses</h5>
+            <h2>{{ courses }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h5>Examinations</h5>
+            <h2>{{ exams }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h5>Examiners</h5>
+            <h2>{{ examiners }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h5>Students</h5>
+            <h2>{{ students }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h5>Slots</h5>
+            <h2>{{ slots }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h5>Bookings</h5>
+            <h2>{{ bookings }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="mt-4">
+
+    <a href="{{ url_for('admin.courses') }}"
+       class="btn btn-primary">
+        Courses
+    </a>
+
+    <a href="{{ url_for('admin.examinations') }}"
+       class="btn btn-primary">
+        Examinations
+    </a>
+
+    <a href="{{ url_for('admin.rubrics') }}"
+       class="btn btn-primary">
+        Rubrics
+    </a>
+
+    <a href="{{ url_for('admin.examiners') }}"
+       class="btn btn-primary">
+        Examiners
+    </a>
+
+    <a href="{{ url_for('admin.slots') }}"
+       class="btn btn-primary">
+        Slots
+    </a>
+
+    <a href="{{ url_for('admin.bookings') }}"
+       class="btn btn-primary">
+        Bookings
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Booked Students</h2>
+
+<table class="table table-striped">
+
+    <tr>
+        <th>Student</th>
+        <th>Examination</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Evaluation</th>
+    </tr>
+
+    {% for booking in bookings %}
+
+    <tr>
+
+        <td>{{ booking.student.name }}</td>
+
+        <td>{{ booking.slot.examination.title }}</td>
+
+        <td>{{ booking.slot.date }}</td>
+
+        <td>{{ booking.slot.start_time }}</td>
+
+        <td>
+
+            <a href="{{ url_for('examiner.evaluate',
+                                 booking_id=booking.id) }}"
+               class="btn btn-primary btn-sm">
+                Evaluate
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

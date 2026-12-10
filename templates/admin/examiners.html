@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Examiner Management</h2>
+
+<table class="table table-striped">
+
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for examiner in examiners %}
+
+    <tr>
+
+        <td>{{ examiner.name }}</td>
+
+        <td>{{ examiner.email }}</td>
+
+        <td>{{ examiner.department }}</td>
+
+        <td>{{ examiner.status }}</td>
+
+        <td>
+
+            {% if examiner.status == "pending" %}
+
+            <form method="POST"
+                  action="{{ url_for('admin.examiner_action',
+                                   user_id=examiner.id,
+                                   action='approve') }}">
+
+                <button class="btn btn-success btn-sm">
+                    Approve
+                </button>
+
+            </form>
+
+            {% elif examiner.status == "active" %}
+
+            <form method="POST"
+                  action="{{ url_for('admin.examiner_action',
+                                   user_id=examiner.id,
+                                   action='deactivate') }}">
+
+                <button class="btn btn-warning btn-sm">
+                    Deactivate
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <form method="POST"
+                  action="{{ url_for('admin.examiner_action',
+                                   user_id=examiner.id,
+                                   action='activate') }}">
+
+                <button class="btn btn-success btn-sm">
+                    Activate
+                </button>
+
+            </form>
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

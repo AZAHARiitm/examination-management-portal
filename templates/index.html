@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="p-5 rounded hero">
+
+    <h1>Examination Management Portal</h1>
+
+    <p>
+        Manage courses, examinations, bookings
+        and evaluations from one platform.
+    </p>
+
+    {% if current_user.is_authenticated %}
+
+        {% if current_user.role == "admin" %}
+
+            <a href="{{ url_for('admin.dashboard') }}"
+               class="btn btn-light">
+                Admin Dashboard
+            </a>
+
+        {% elif current_user.role == "examiner" %}
+
+            <a href="{{ url_for('examiner.dashboard') }}"
+               class="btn btn-light">
+                Examiner Dashboard
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('student.dashboard') }}"
+               class="btn btn-light">
+                Student Dashboard
+            </a>
+
+        {% endif %}
+
+    {% else %}
+
+        <a href="{{ url_for('auth.login') }}"
+           class="btn btn-light">
+            Login
+        </a>
+
+        <a href="{{ url_for('auth.register') }}"
+           class="btn btn-outline-light">
+            Register
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

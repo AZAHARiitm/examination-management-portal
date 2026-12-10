@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Booking Management</h2>
+
+<form method="GET" class="mb-3">
+
+    <div class="input-group">
+
+        <input name="q"
+               class="form-control"
+               placeholder="Search student name">
+
+        <button class="btn btn-primary">
+            Search
+        </button>
+
+    </div>
+
+</form>
+
+<table class="table table-striped">
+
+    <tr>
+        <th>Booking ID</th>
+        <th>Student</th>
+        <th>Examination</th>
+        <th>Current Slot</th>
+        <th>Status</th>
+        <th>Reschedule</th>
+    </tr>
+
+    {% for booking in bookings %}
+
+    <tr>
+
+        <td>{{ booking.id }}</td>
+
+        <td>{{ booking.student.name }}</td>
+
+        <td>{{ booking.slot.examination.title }}</td>
+
+        <td>
+            Slot {{ booking.slot.id }} -
+            {{ booking.slot.date }}
+        </td>
+
+        <td>{{ booking.status }}</td>
+
+        <td>
+
+            {% if booking.status == "Booked" %}
+
+            <form method="POST">
+
+                <input type="hidden"
+                       name="booking_id"
+                       value="{{ booking.id }}">
+
+                <input type="number"
+                       name="slot_id"
+                       class="form-control form-control-sm mb-1"
+                       placeholder="New slot ID"
+                       required>
+
+                <button class="btn btn-primary btn-sm">
+                    Reschedule
+                </button>
+
+            </form>
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

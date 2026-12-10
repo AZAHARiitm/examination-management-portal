@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Available Examinations</h2>
+
+<form method="GET" class="mb-3">
+
+    <div class="input-group">
+
+        <input name="q"
+               class="form-control"
+               placeholder="Search examination or course">
+
+        <button class="btn btn-primary">
+            Search
+        </button>
+
+    </div>
+
+</form>
+
+<table class="table table-striped">
+
+    <tr>
+        <th>Examination</th>
+        <th>Course</th>
+        <th>Type</th>
+        <th>Duration</th>
+        <th>Maximum Marks</th>
+        <th>Action</th>
+    </tr>
+
+    {% for exam in exams %}
+
+    <tr>
+
+        <td>{{ exam.title }}</td>
+
+        <td>
+            {{ exam.course.code }}
+            -
+            {{ exam.course.name }}
+        </td>
+
+        <td>{{ exam.exam_type }}</td>
+
+        <td>{{ exam.duration }} minutes</td>
+
+        <td>{{ exam.maximum_marks }}</td>
+
+        <td>
+
+            <a href="{{ url_for('student.slots',
+                                 exam_id=exam.id) }}"
+               class="btn btn-primary btn-sm">
+                View Slots
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% else %}
+
+    <tr>
+        <td colspan="6">
+            No examinations currently available.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

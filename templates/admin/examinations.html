@@ -1,0 +1,369 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Examination Management</h2>
+
+    <!-- CREATE EXAMINATION -->
+
+    <div class="card shadow-sm p-4 mb-5">
+
+        <h4 class="mb-3">Create New Examination</h4>
+
+        <form method="POST">
+
+            <label>Examination Name</label>
+
+            <input
+                name="title"
+                class="form-control mb-3"
+                placeholder="Enter examination name"
+                required
+            >
+
+            <label>Course</label>
+
+            <select
+                name="course_id"
+                class="form-select mb-3"
+                required
+            >
+
+                <option value="">Select Course</option>
+
+                {% for course in courses %}
+
+                    <option value="{{ course.id }}">
+                        {{ course.code }} - {{ course.name }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <label>Examination Type</label>
+
+            <select
+                name="exam_type"
+                class="form-select mb-3"
+            >
+
+                <option>Viva</option>
+                <option>Practical</option>
+                <option>Project Demo</option>
+                <option>Assessment</option>
+
+            </select>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label>Duration (minutes)</label>
+
+                    <input
+                        type="number"
+                        name="duration"
+                        value="15"
+                        min="1"
+                        class="form-control mb-3"
+                        required
+                    >
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label>Maximum Marks</label>
+
+                    <input
+                        type="number"
+                        name="maximum_marks"
+                        value="100"
+                        min="1"
+                        class="form-control mb-3"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <label>Slot Creation Start</label>
+
+            <input
+                type="datetime-local"
+                name="slot_start"
+                class="form-control mb-3"
+                required
+            >
+
+            <label>Slot Creation End</label>
+
+            <input
+                type="datetime-local"
+                name="slot_end"
+                class="form-control mb-3"
+                required
+            >
+
+            <label>Booking Start</label>
+
+            <input
+                type="datetime-local"
+                name="booking_start"
+                class="form-control mb-3"
+                required
+            >
+
+            <label>Booking End</label>
+
+            <input
+                type="datetime-local"
+                name="booking_end"
+                class="form-control mb-3"
+                required
+            >
+
+            <button type="submit" class="btn btn-primary">
+                Create Examination
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- EXISTING EXAMINATIONS -->
+
+    <h4 class="mb-3">Existing Examinations</h4>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-bordered align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Name</th>
+                    <th>Course</th>
+                    <th>Type</th>
+                    <th>Marks</th>
+                    <th>Assigned Examiner</th>
+                    <th>Assign / Reassign</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                    <th>Delete</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for exam in exams %}
+
+                <tr>
+
+                    <td>{{ exam.title }}</td>
+
+                    <td>{{ exam.course.code }}</td>
+
+                    <td>{{ exam.exam_type }}</td>
+
+                    <td>{{ exam.maximum_marks }}</td>
+
+
+                    <!-- CURRENT EXAMINER -->
+
+                    <td>
+
+                        {% if exam.examiner %}
+
+                            <span class="text-success fw-semibold">
+                                {{ exam.examiner.name }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="text-danger">
+                                Not Assigned
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- ASSIGN EXAMINER -->
+
+                    <td>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'admin.assign_examiner',
+                                exam_id=exam.id
+                            ) }}"
+                        >
+
+                            <select
+                                name="examiner_id"
+                                class="form-select form-select-sm mb-2"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Examiner
+                                </option>
+
+                                {% for examiner in examiners %}
+
+                                    <option
+                                        value="{{ examiner.id }}"
+                                        {% if exam.examiner_id == examiner.id %}
+                                            selected
+                                        {% endif %}
+                                    >
+
+                                        {{ examiner.name }}
+
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary btn-sm"
+                                {% if not examiners %}
+                                    disabled
+                                {% endif %}
+                            >
+
+                                {% if exam.examiner_id %}
+                                    Reassign
+                                {% else %}
+                                    Assign
+                                {% endif %}
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+
+                    <!-- EXAMINATION STATUS -->
+
+                    <td>
+
+                        <span class="badge bg-secondary">
+                            {{ exam.status }}
+                        </span>
+
+                    </td>
+
+
+                    <!-- UPDATE STATUS -->
+
+                    <td>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'admin.update_exam_status',
+                                exam_id=exam.id
+                            ) }}"
+                        >
+
+                            <select
+                                name="status"
+                                class="form-select form-select-sm mb-2"
+                            >
+
+                                {% for status in [
+                                    'Draft',
+                                    'Slot Creation',
+                                    'Booking Open',
+                                    'Closed',
+                                    'Completed'
+                                ] %}
+
+                                    <option
+                                        value="{{ status }}"
+                                        {% if exam.status == status %}
+                                            selected
+                                        {% endif %}
+                                    >
+
+                                        {{ status }}
+
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                            <button
+                                type="submit"
+                                class="btn btn-secondary btn-sm"
+                            >
+                                Update
+                            </button>
+
+                        </form>
+
+                    </td>
+
+
+                    <!-- DELETE EXAMINATION -->
+
+                    <td>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'admin.delete_exam',
+                                exam_id=exam.id
+                            ) }}"
+                            onsubmit="return confirm('Are you sure you want to delete this examination?');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn btn-danger btn-sm"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="9" class="text-center">
+                        No examinations created yet.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

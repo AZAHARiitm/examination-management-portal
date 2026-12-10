@@ -1,0 +1,114 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Examiner Dashboard</h2>
+            <p class="text-muted mb-0">
+                Welcome, {{ current_user.name }}
+            </p>
+        </div>
+        <span class="badge bg-success">Active Examiner</span>
+    </div>
+
+    <!-- Dashboard Statistics -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h6>My Examinations</h6>
+                <h2>{{ examinations|length }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h6>My Slots</h6>
+                <h2>{{ slots|length }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h6>Booked Students</h6>
+                <h2>{{ bookings|length }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h6>Pending Evaluations</h6>
+                <h2>{{ pending }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Examiner Actions -->
+
+    <h4 class="mb-3">Manage Your Work</h4>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5>My Examinations</h5>
+                    <p class="text-muted">
+                        View examinations assigned to you by the Admin.
+                    </p>
+                    <a href="{{ url_for('examiner.examinations') }}"
+                       class="btn btn-primary">
+                        View Examinations
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5>Manage Slots</h5>
+                    <p class="text-muted">
+                        Create and manage your examination slots.
+                    </p>
+                    <a href="{{ url_for('examiner.slots') }}"
+                       class="btn btn-primary">
+                        Manage Slots
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5>Booked Students</h5>
+                    <p class="text-muted">
+                        View students who booked your examination slots.
+                    </p>
+                    <a href="{{ url_for('examiner.students') }}"
+                       class="btn btn-primary">
+                        View Students
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="alert alert-info mt-4">
+        <strong>Note:</strong>
+        You can create slots when the Admin opens slot creation
+        for your assigned examination. You can evaluate students
+        after they book your slots.
+    </div>
+
+</div>
+
+{% endblock %}

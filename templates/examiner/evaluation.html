@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Student Evaluation</h2>
+
+<div class="card p-3 mb-3">
+
+    <h5>Student: {{ booking.student.name }}</h5>
+
+    <p>
+        Examination:
+        {{ booking.slot.examination.title }}
+    </p>
+
+    <p>
+        Maximum Marks:
+        {{ booking.slot.examination.maximum_marks }}
+    </p>
+
+    <h5>Evaluation Rubric</h5>
+
+    <table class="table">
+
+        <tr>
+            <th>Criterion</th>
+            <th>Maximum Marks</th>
+            <th>Description</th>
+        </tr>
+
+        {% for rubric in booking.slot.examination.rubrics %}
+
+        <tr>
+
+            <td>{{ rubric.criterion }}</td>
+
+            <td>{{ rubric.maximum_marks }}</td>
+
+            <td>{{ rubric.description }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<form method="POST" class="card p-3">
+
+    <label>Final Marks</label>
+
+    <input type="number"
+           name="marks"
+           step="0.5"
+           min="0"
+           max="{{ booking.slot.examination.maximum_marks }}"
+           value="{{ evaluation.marks if evaluation else 0 }}"
+           class="form-control mb-3"
+           required>
+
+    <label>Remarks</label>
+
+    <textarea name="remarks"
+              class="form-control mb-3"
+              rows="4">{{ evaluation.remarks if evaluation else "" }}</textarea>
+
+    <label>Publish Result</label>
+
+    <select name="published"
+            class="form-select mb-3">
+
+        <option value="no">
+            Save but do not publish
+        </option>
+
+        <option value="yes"
+            {% if evaluation and evaluation.published %}
+                selected
+            {% endif %}>
+            Publish
+        </option>
+
+    </select>
+
+    <button class="btn btn-primary">
+        Save Evaluation
+    </button>
+
+</form>
+
+{% endblock %}

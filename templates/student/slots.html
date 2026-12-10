@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Available Slots</h2>
+
+<h5>{{ exam.title }}</h5>
+
+<table class="table table-striped">
+
+    <tr>
+        <th>Examiner</th>
+        <th>Date</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Capacity</th>
+        <th>Seats Available</th>
+        <th>Action</th>
+    </tr>
+
+    {% for slot in slots %}
+
+    <tr>
+
+        <td>{{ slot.examiner.name }}</td>
+
+        <td>{{ slot.date }}</td>
+
+        <td>{{ slot.start_time }}</td>
+
+        <td>{{ slot.end_time }}</td>
+
+        <td>{{ slot.capacity }}</td>
+
+        <td>{{ slot.available_seats }}</td>
+
+        <td>
+
+            {% if slot.available_seats > 0
+                  and slot.status != "Cancelled" %}
+
+            <form method="POST"
+                  action="{{ url_for('student.book',
+                                   slot_id=slot.id) }}">
+
+                <button class="btn btn-primary btn-sm">
+                    Book Slot
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <button class="btn btn-secondary btn-sm" disabled>
+                Full
+            </button>
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

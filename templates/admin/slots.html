@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>All Examination Slots</h2>
+
+<table class="table table-striped">
+
+    <tr>
+        <th>Slot ID</th>
+        <th>Examination</th>
+        <th>Examiner</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Capacity</th>
+        <th>Seats Available</th>
+        <th>Reassign Examiner</th>
+    </tr>
+
+    {% for slot in slots %}
+
+    <tr>
+
+        <td>{{ slot.id }}</td>
+
+        <td>{{ slot.examination.title }}</td>
+
+        <td>{{ slot.examiner.name }}</td>
+
+        <td>{{ slot.date }}</td>
+
+        <td>
+            {{ slot.start_time }} - {{ slot.end_time }}
+        </td>
+
+        <td>{{ slot.capacity }}</td>
+
+        <td>{{ slot.available_seats }}</td>
+
+        <td>
+
+            <form method="POST"
+                  action="{{ url_for('admin.reassign_examiner',
+                                   slot_id=slot.id) }}">
+
+                <select name="examiner_id"
+                        class="form-select form-select-sm">
+
+                    {% for examiner in examiners %}
+
+                    <option value="{{ examiner.id }}">
+                        {{ examiner.name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button class="btn btn-primary btn-sm mt-1">
+                    Assign
+                </button>
+
+            </form>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

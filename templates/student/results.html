@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Published Results</h2>
+
+<table class="table table-striped">
+
+    <tr>
+        <th>Examination</th>
+        <th>Marks</th>
+        <th>Maximum Marks</th>
+        <th>Remarks</th>
+        <th>Date</th>
+    </tr>
+
+    {% for evaluation in evaluations %}
+
+    <tr>
+
+        <td>
+            {{ evaluation.booking.slot.examination.title }}
+        </td>
+
+        <td>{{ evaluation.marks }}</td>
+
+        <td>
+            {{ evaluation.booking.slot.examination.maximum_marks }}
+        </td>
+
+        <td>{{ evaluation.remarks }}</td>
+
+        <td>
+            {{ evaluation.evaluated_at.strftime('%d-%m-%Y') }}
+        </td>
+
+    </tr>
+
+    {% else %}
+
+    <tr>
+        <td colspan="5">
+            No results have been published.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

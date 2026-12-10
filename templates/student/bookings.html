@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>My Bookings</h2>
+    <p class="text-muted">
+        View your examination booking details.
+    </p>
+
+    {% if bookings %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Examination</th>
+                        <th>Course</th>
+                        <th>Date</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.slot.examination.title if booking.slot.examination else booking.slot.exam.title }}</td>
+                        <td>{{ booking.slot.exam.course.name }}</td>
+                        <td>{{ booking.slot.date }}</td>
+                        <td>{{ booking.slot.start_time }}</td>
+                        <td>{{ booking.slot.end_time }}</td>
+                        <td>{{ booking.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            You have not booked any examinations yet.
+        </div>
+    {% endif %}
+
+    <a href="{{ url_for('student.dashboard') }}"
+       class="btn btn-secondary">
+        Back to Dashboard
+    </a>
+
+</div>
+{% endblock %}

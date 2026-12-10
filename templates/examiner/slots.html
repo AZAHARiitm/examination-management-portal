@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>My Examination Slots</h2>
+
+<form method="POST" class="card p-3 mb-4">
+
+    <label>Examination</label>
+
+    <select name="exam_id"
+            class="form-select mb-2"
+            required>
+
+        {% for exam in exams %}
+
+        <option value="{{ exam.id }}">
+            {{ exam.title }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <label>Date</label>
+
+    <input type="date"
+           name="date"
+           class="form-control mb-2"
+           required>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <label>Start Time</label>
+
+            <input type="time"
+                   name="start_time"
+                   class="form-control mb-2"
+                   required>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <label>End Time</label>
+
+            <input type="time"
+                   name="end_time"
+                   class="form-control mb-2"
+                   required>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <label>Student Capacity</label>
+
+            <input type="number"
+                   name="capacity"
+                   min="1"
+                   value="1"
+                   class="form-control mb-2"
+                   required>
+
+        </div>
+
+    </div>
+
+    <button class="btn btn-primary">
+        Create Slot
+    </button>
+
+</form>
+
+<table class="table table-striped">
+
+    <tr>
+        <th>Exam</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Capacity</th>
+        <th>Available</th>
+        <th>Action</th>
+    </tr>
+
+    {% for slot in slots %}
+
+    <tr>
+
+        <td>{{ slot.examination.title }}</td>
+
+        <td>{{ slot.date }}</td>
+
+        <td>
+            {{ slot.start_time }} -
+            {{ slot.end_time }}
+        </td>
+
+        <td>{{ slot.capacity }}</td>
+
+        <td>{{ slot.available_seats }}</td>
+
+        <td>
+
+            {% if slot.booked_count == 0 %}
+
+            <form method="POST"
+                  action="{{ url_for('examiner.delete_slot',
+                                   slot_id=slot.id) }}">
+
+                <button class="btn btn-danger btn-sm">
+                    Delete
+                </button>
+
+            </form>
+
+            {% else %}
+
+            Cannot delete
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+body {
+    background-color: #f4f7fb;
+    color: #263247;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background-color: #183153 !important;
+}
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #183153,
+        #2867a8
+    );
+
+    color: white;
+}
+
+.hero h1 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.form-box {
+    max-width: 500px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    height: 100%;
+}
+
+.stat-card h2 {
+    color: #245da8;
+    font-weight: bold;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.btn-primary {
+    background-color: #245da8;
+    border-color: #245da8;
+}
+
+.btn-primary:hover {
+    background-color: #183153;
+    border-color: #183153;
+}
+
+.table {
+    background: white;
+}
+
+h2 {
+    color: #183153;
+    margin-bottom: 20px;
+}
+
+footer {
+    font-size: 14px;
+}
